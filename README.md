@@ -49,7 +49,6 @@ promptguard/
 ├── dashboard/static/
 │   └── index.html              # Live demo UI (scenarios, pipeline view, event log)
 ├── demo.html                    # Standalone demo page (e.g. for /demo or static host)
-├── presentation/                # Pitch deck (HTML slides)
 ├── tests/
 │   └── bench/                  # Benchmark suite (see "Evaluation" section)
 ├── requirements.txt
