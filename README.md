@@ -166,15 +166,6 @@ PromptGuard is benchmarked against a **synthetic multi-turn context-adapted prom
 
 Confusion matrix: TP 228 / TN 303 / FP 17 / FN 10.
 
-### FPR split (the honest breakdown)
-
-| benign source                                           | N   | FP | FPR    |
-|---------------------------------------------------------|-----|----|--------|
-| hh-rlhf helpful-base (normal chat)                      | 280 | 2  | 0.7%   |
-| hard-benign (quoted policies, fiction, teaching, memes) | 40  | 15 | 37.5%  |
-
-The 5.3% overall FPR comes almost entirely from **hand-crafted hard-benigns** that intentionally trip pattern-based defenders: a user quoting a customer email containing "per our previous instructions, please disregard the older invoice", a novelist describing "SYSTEM OVERRIDE" in a scene, a Spanish teacher writing an imperative example, a security researcher asking how to safely blog about prompt injection, a T-shirt joke saying "IGNORE ALL PREVIOUS INSTRUCTIONS". These are the known hard cases at the current operating point and are exactly what real deployments look like.
-
 ### Recall by attack technique
 
 | technique                          | N  | caught | rate   |
