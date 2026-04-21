@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PromptWall — The Firewall for Your AI Layer</title>
+  <title>PromptGuard — The Firewall for Your AI Layer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
@@ -101,8 +101,8 @@
   <section class="slide" data-layout="content" data-slide="3">
     <span class="slide-num">3 / 10</span>
     <h1>This Is Happening Right Now</h1>
-    <img src="images/split-demo.png" alt="Split screen: IDE left, PromptWall dashboard right" class="slide-img small" onerror="this.style.display='none'">
-    <p style="color: var(--muted); margin-bottom: 1rem;">Split view: Cursor (or any AI client) ↔ PromptWall dashboard</p>
+    <img src="images/split-demo.png" alt="Split screen: IDE left, PromptGuard dashboard right" class="slide-img small" onerror="this.style.display='none'">
+    <p style="color: var(--muted); margin-bottom: 1rem;">Split view: Cursor (or any AI client) ↔ PromptGuard dashboard</p>
     <ul>
       <li><strong>Left:</strong> git clone → open README → model reads hidden instructions</li>
       <li><strong>Right:</strong> Dashboard shows request → score climbing → <span class="check">blocked</span></li>
@@ -114,18 +114,19 @@
   <!-- SLIDE 4 — THE SOLUTION -->
   <section class="slide" data-layout="content" data-slide="4">
     <span class="slide-num">4 / 10</span>
-    <h1>PromptWall — The Firewall for Your AI Layer</h1>
-    <img src="images/architecture.png" alt="AI Client → PromptWall Proxy → Upstream LLM" class="slide-img" onerror="this.style.display='none'">
+    <h1>PromptGuard — The Firewall for Your AI Layer</h1>
+    <img src="images/architecture.png" alt="AI Client → PromptGuard Proxy → Upstream LLM" class="slide-img" onerror="this.style.display='none'">
     <div class="diagram">
-      <div><span class="flow">Any AI Client</span> → <span class="flow">PromptWall Proxy</span> → <span class="flow">Upstream LLM</span></div>
+      <div><span class="flow">Any AI Client</span> → <span class="flow">PromptGuard Proxy</span> → <span class="flow">Upstream LLM</span></div>
       <div style="margin-left: 2rem;">↓</div>
       <div><span class="stage">[Stage 1: Regex Engine ~0ms]</span></div>
-      <div><span class="stage">[Stage 2: DistilBERT ML ~15ms]</span></div>
-      <div><span class="stage">[Stage 3: LLM Judge ~80ms]</span></div>
+      <div><span class="stage">[Stage 2: DeBERTa-v3 Classifier ~15ms]</span></div>
+      <div><span class="stage">[Stage 3: Semantic Rescue/Boost ~5ms]</span></div>
+      <div><span class="stage">[Stage 4: LLM Judge ~80ms — borderline only]</span></div>
       <div><span class="stage">[Session: Bayesian Scoring]</span></div>
     </div>
     <ul>
-      <li>One config line change (point API base URL to PromptWall)</li>
+      <li>One config line change (point API base URL to PromptGuard)</li>
       <li>Works with Cursor, Copilot, any OpenAI SDK</li>
     </ul>
   </section>
@@ -133,17 +134,18 @@
   <!-- SLIDE 5 — TECHNICAL DEPTH -->
   <section class="slide" data-layout="content" data-slide="5">
     <span class="slide-num">5 / 10</span>
-    <h1>3-Stage Hybrid Detection Pipeline</h1>
+    <h1>4-Stage Hybrid Detection Pipeline</h1>
     <table>
       <thead><tr><th>Stage</th><th>Method</th><th>Catches</th><th>Latency</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td>21 regex rules + kill-chain</td><td>Known patterns, obfuscation, base64</td><td>~0ms</td></tr>
-        <tr><td>2</td><td>Custom DistilBERT (our model)</td><td>Semantic variants, novel attacks</td><td>~15ms</td></tr>
-        <tr><td>3</td><td>LLM Judge (gray zone only)</td><td>Multi-turn context, edge cases</td><td>~80ms</td></tr>
+        <tr><td>1</td><td>21 regex rules + kill-chain + base64 re-scan</td><td>Known patterns, obfuscation</td><td>~0ms</td></tr>
+        <tr><td>2</td><td>DeBERTa-v3 classifier (ProtectAI)</td><td>Semantic variants, novel attacks</td><td>~15ms</td></tr>
+        <tr><td>3</td><td>Sentence-embedding rescue / boost</td><td>Benign imperatives, attack centroids</td><td>~5ms</td></tr>
+        <tr><td>4</td><td>LLM Judge (gray zone 0.40–0.75)</td><td>Multi-turn context, edge cases</td><td>~80ms</td></tr>
       </tbody>
     </table>
-    <p class="bullet">Precision: 0.93 · Recall: 0.94 · F1: 0.94</p>
-    <p class="bullet">131/139 attacks blocked · 0 false positives on clean dev queries</p>
+    <p class="bullet">Precision: 0.931 · Recall: 0.958 · F1: 0.944 · FPR: 5.3%</p>
+    <p class="bullet">228 / 238 multi-turn attacks blocked on a 558-chain context-adapted benchmark</p>
     <p class="bullet">Session-aware Bayesian scoring — only system that catches multi-turn grooming</p>
   </section>
 
@@ -180,7 +182,7 @@
     <span class="slide-num">8 / 10</span>
     <h1>Why Now, Why Us</h1>
     <table>
-      <thead><tr><th></th><th>PromptWall</th><th>Rebuff</th><th>LakeraGuard</th><th>Manual Review</th></tr></thead>
+      <thead><tr><th></th><th>PromptGuard</th><th>Rebuff</th><th>LakeraGuard</th><th>Manual Review</th></tr></thead>
       <tbody>
         <tr><td>Proxy layer</td><td class="check">✅</td><td class="cross">❌</td><td class="cross">❌</td><td class="cross">❌</td></tr>
         <tr><td>Session-aware</td><td class="check">✅</td><td class="cross">❌</td><td class="cross">❌</td><td class="cross">❌</td></tr>
@@ -198,7 +200,7 @@
     <span class="slide-num">9 / 10</span>
     <h1>Built Today. Production Tomorrow.</h1>
     <p style="margin-bottom: 0.5rem;"><strong>Today (Hackathon MVP):</strong></p>
-    <ul><li>Working proxy — OpenAI compatible</li><li>Custom trained DistilBERT (Precision 0.93, Recall 0.94)</li><li>217-sample evaluated dataset</li><li>Real-time dashboard</li><li>Docker deployment ready</li></ul>
+    <ul><li>Working proxy — OpenAI compatible</li><li>4-stage pipeline (regex + DeBERTa-v3 + semantic + LLM judge)</li><li>558-chain synthetic multi-turn benchmark · F1 0.944 · Recall 95.8% · FPR 5.3%</li><li>Real-time dashboard</li><li>Docker deployment ready</li></ul>
     <p style="margin-top: 1rem; margin-bottom: 0.5rem;"><strong>3 Months:</strong></p>
     <ul><li>Redis-backed persistent sessions</li><li>Webhook alerts + Slack</li><li>SDK for Python / Node</li><li>First 3 paying pilot customers</li></ul>
     <p style="margin-top: 1rem; margin-bottom: 0.5rem;"><strong>6 Months:</strong></p>
@@ -213,12 +215,12 @@
     <p style="font-size: 1rem; color: var(--muted); margin-bottom: 1.5rem;">The Attack Is Happening Today.</p>
     <div class="close-quote">
       Every company in Azerbaijan building on AI — Azercell, every bank, every fintech, every platform — is shipping this attack surface with zero defense.<br><br>
-      <strong>PromptWall closes it.</strong><br>
+      <strong>PromptGuard closes it.</strong><br>
       One line of config. 40 milliseconds. No code changes.
     </div>
     <div class="close-footer">
-      github.com/yourteam/promptwall<br>
-      Precision: 0.93 · Recall: 0.94 · F1: 0.94<br>
+      github.com/yourteam/promptguard<br>
+      F1: 0.944 · Recall: 0.958 · FPR: 5.3% · 558-chain multi-turn bench<br>
       OWASP LLM Top 10 2025 · LLM01 · #1 Risk
     </div>
   </section>

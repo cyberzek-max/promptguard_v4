@@ -1,5 +1,5 @@
 """
-PromptWall detection module. Orchestrates regex, ML, and LLM judge for prompt injection detection.
+PromptGuard detection module. Orchestrates regex, ML, and LLM judge for prompt injection detection.
 """
 
 from detection.pipeline import DetectionPipeline, DetectionResult

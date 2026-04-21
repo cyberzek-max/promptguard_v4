@@ -1,4 +1,4 @@
-# 15-commit plan for PromptWall
+# 15-commit plan for PromptGuard
 
 Run these from the **project root** (directory containing `main.py`). Do not commit `.env` or `.venv/`.
 

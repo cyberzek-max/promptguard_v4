@@ -1,4 +1,4 @@
-# PromptWall — 3-Minute Speaker Guide
+# PromptGuard — 3-Minute Speaker Guide
 
 | Time  | Slide | You say |
 |-------|-------|---------|

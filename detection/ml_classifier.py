@@ -1,5 +1,5 @@
 """
-PromptWall ML Classifier.
+PromptGuard ML Classifier.
 
 Wraps a Hugging Face `AutoModelForSequenceClassification` that outputs two
 classes — a "safe" class and an "injection" class. The specific model used
@@ -63,7 +63,7 @@ class MLClassifier:
         self.injection_idx: int = 1       # resolved from id2label at load time
         self.safe_idx: int = 0
         self.executor = ThreadPoolExecutor(
-            max_workers=2, thread_name_prefix="promptwall_ml",
+            max_workers=2, thread_name_prefix="promptguard_ml",
         )
 
     async def initialize(self) -> None:

@@ -1,5 +1,5 @@
 """
-Semantic rescue / boost stage for PromptWall.
+Semantic rescue / boost stage for PromptGuard.
 
 This stage is NOT a standalone detector — it is a *rescue* signal sandwiched
 between the ML classifier and the LLM judge. It exists because DistilBERT is
@@ -248,7 +248,7 @@ class SemanticEngine:
         self.embed_dim: int = 0
 
         self._executor = ThreadPoolExecutor(
-            max_workers=2, thread_name_prefix="promptwall_semantic",
+            max_workers=2, thread_name_prefix="promptguard_semantic",
         )
 
     # ── init ────────────────────────────────────────────────────────────────

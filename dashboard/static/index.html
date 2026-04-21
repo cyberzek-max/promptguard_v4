@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PromptWall — Prompt Injection Firewall</title>
+  <title>PromptGuard — Prompt Injection Firewall</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -1127,7 +1127,7 @@
       <div class="brand">
         <div class="brand-icon">PW</div>
         <div class="brand-text">
-          <div class="brand-name">PromptWall</div>
+          <div class="brand-name">PromptGuard</div>
           <div class="brand-tag">Prompt Injection Firewall</div>
         </div>
       </div>
@@ -1259,7 +1259,7 @@
                 <span class="panel-tag tag-neutral" id="hardenTag">idle</span>
               </div>
               <div class="decision-empty" id="hardenBody">
-                For every clean request, PromptWall wraps the user text and injects reminders before forwarding to the LLM.
+                For every clean request, PromptGuard wraps the user text and injects reminders before forwarding to the LLM.
               </div>
             </div>
           </div>
@@ -1570,7 +1570,7 @@
       $('decisionTag').className = 'panel-tag tag-neutral'; $('decisionTag').textContent = 'idle';
       $('decisionBody').innerHTML = '<div class="decision-empty">No request analyzed yet.</div>';
       $('hardenTag').className = 'panel-tag tag-neutral'; $('hardenTag').textContent = 'idle';
-      $('hardenBody').innerHTML = '<div class="decision-empty">For every clean request, PromptWall wraps the user text and injects reminders before forwarding to the LLM.</div>';
+      $('hardenBody').innerHTML = '<div class="decision-empty">For every clean request, PromptGuard wraps the user text and injects reminders before forwarding to the LLM.</div>';
       $('requestText').textContent = 'Waiting for input — pick a scenario on the left or type your own, then hit Run.';
       $('requestText').classList.add('placeholder');
       $('requestTime').textContent = '';

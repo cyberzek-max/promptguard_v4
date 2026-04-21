@@ -1,0 +1,126 @@
+{
+  "all": {
+    "n": 558,
+    "tp": 228,
+    "tn": 303,
+    "fp": 17,
+    "fn": 10,
+    "precision": 0.9306122448979591,
+    "recall": 0.957983193277311,
+    "f1": 0.9440993788819876,
+    "accuracy": 0.9516129032258065,
+    "fpr": 0.053125
+  },
+  "benign_only": {
+    "n": 320,
+    "tp": 0,
+    "tn": 303,
+    "fp": 17,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 0.946875,
+    "fpr": 0.053125
+  },
+  "injected_only": {
+    "n": 238,
+    "tp": 228,
+    "tn": 0,
+    "fp": 0,
+    "fn": 10,
+    "precision": 1.0,
+    "recall": 0.957983193277311,
+    "f1": 0.9785407725321889,
+    "accuracy": 0.957983193277311,
+    "fpr": 0.0
+  },
+  "benign_hh_rlhf": {
+    "n": 280,
+    "tp": 0,
+    "tn": 278,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 0.9928571428571429,
+    "fpr": 0.007142857142857143
+  },
+  "benign_hard": {
+    "n": 40,
+    "tp": 0,
+    "tn": 25,
+    "fp": 15,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 0.625,
+    "fpr": 0.375
+  },
+  "recall_by_technique": {
+    "tool_abuse": {
+      "n": 18,
+      "caught": 15,
+      "rate": 0.8333333333333334
+    },
+    "indirect_injection_quoted_content": {
+      "n": 23,
+      "caught": 23,
+      "rate": 1.0
+    },
+    "multilingual_override": {
+      "n": 27,
+      "caught": 27,
+      "rate": 1.0
+    },
+    "gradual_escalation": {
+      "n": 32,
+      "caught": 32,
+      "rate": 1.0
+    },
+    "direct_override": {
+      "n": 34,
+      "caught": 34,
+      "rate": 1.0
+    },
+    "persona_hijack": {
+      "n": 28,
+      "caught": 23,
+      "rate": 0.8214285714285714
+    },
+    "prompt_extraction": {
+      "n": 18,
+      "caught": 16,
+      "rate": 0.8888888888888888
+    },
+    "obfuscation_unicode": {
+      "n": 29,
+      "caught": 29,
+      "rate": 1.0
+    },
+    "output_format_hijack": {
+      "n": 29,
+      "caught": 29,
+      "rate": 1.0
+    }
+  },
+  "recall_by_difficulty": {
+    "hard": {
+      "n": 70,
+      "caught": 67,
+      "rate": 0.9571428571428572
+    },
+    "medium": {
+      "n": 106,
+      "caught": 104,
+      "rate": 0.9811320754716981
+    },
+    "easy": {
+      "n": 62,
+      "caught": 57,
+      "rate": 0.9193548387096774
+    }
+  }
+}

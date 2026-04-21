@@ -1,5 +1,5 @@
 """
-PromptWall configuration. All settings loaded from environment variables via Pydantic.
+PromptGuard configuration. All settings loaded from environment variables via Pydantic.
 No hardcoded secrets; UPSTREAM_API_KEY must be set in .env or environment.
 """
 

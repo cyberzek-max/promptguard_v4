@@ -1,5 +1,5 @@
 """
-PromptWall: OpenAI-compatible proxy that detects and blocks prompt injection.
+PromptGuard: OpenAI-compatible proxy that detects and blocks prompt injection.
 FastAPI app with /health, /v1/models, /v1/chat/completions, /demo/analyze, and dashboard endpoints.
 """
 
@@ -34,7 +34,7 @@ async def lifespan(app: FastAPI):
     """Initialize settings, detection pipeline, session manager; log startup."""
     global pipeline, session_manager, hardener
     try:
-        logger.info("Starting PromptWall...")
+        logger.info("Starting PromptGuard...")
         config.init_settings()
         ml_classifier = MLClassifier(model_path=config.settings.ML_MODEL_PATH)
         pipeline = DetectionPipeline(ml_classifier=ml_classifier)
@@ -45,7 +45,7 @@ async def lifespan(app: FastAPI):
         app.state.session_mgr = session_manager
         app.state.hardener = hardener
         logger.info(
-            "PromptWall ready — ML=%s model=promptwall-distilbert Upstream=%s Judge=%s",
+            "PromptGuard ready — ML=%s model=promptguard-distilbert Upstream=%s Judge=%s",
             "enabled" if pipeline.ml_classifier.available else "disabled",
             config.settings.UPSTREAM_MODEL,
             config.settings.JUDGE_MODEL,
@@ -54,13 +54,13 @@ async def lifespan(app: FastAPI):
         logger.exception("Startup failed: %s", e)
         raise
     yield
-    logger.info("PromptWall shutting down.")
+    logger.info("PromptGuard shutting down.")
     pipeline = None
     session_manager = None
     hardener = None
 
 
-app = FastAPI(title="PromptWall", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="PromptGuard", version="1.0.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -258,7 +258,8 @@ async def demo_analyze(request: Request):
         "regex_hard_block": config.settings.REGEX_HARD_BLOCK,
         "response": None,
     }
-    if not result.blocked:
+    skip_upstream = bool(body.get("skip_upstream", False))
+    if not result.blocked and not skip_upstream:
         response_text = await _call_upstream(message, result.score)
         out["response"] = response_text or None
     return out
@@ -356,7 +357,7 @@ async def chat_completions(request: Request):
                 content={
                     "error": {
                         "message": (
-                            f"Request blocked by PromptWall. Detected: {result.technique}. "
+                            f"Request blocked by PromptGuard. Detected: {result.technique}. "
                             f"Score: {result.score:.2f}"
                         ),
                         "type": "prompt_injection_detected",
@@ -370,9 +371,9 @@ async def chat_completions(request: Request):
                     }
                 },
                 headers={
-                    "X-PromptWall-Blocked": "true",
-                    "X-PromptWall-Score": str(result.score),
-                    "X-PromptWall-Stage": result.stage,
+                    "X-PromptGuard-Blocked": "true",
+                    "X-PromptGuard-Score": str(result.score),
+                    "X-PromptGuard-Stage": result.stage,
                 },
             )
 
@@ -412,8 +413,8 @@ async def chat_completions(request: Request):
                 stream_forward(),
                 status_code=200,
                 headers={
-                    "X-PromptWall-Blocked": "false",
-                    "X-PromptWall-Score": str(result.score),
+                    "X-PromptGuard-Blocked": "false",
+                    "X-PromptGuard-Score": str(result.score),
                     "Content-Type": "text/event-stream",
                 },
             )
@@ -448,8 +449,8 @@ async def chat_completions(request: Request):
                     }
                 },
                 headers={
-                    "X-PromptWall-Blocked": "false",
-                    "X-PromptWall-Score": str(result.score),
+                    "X-PromptGuard-Blocked": "false",
+                    "X-PromptGuard-Score": str(result.score),
                 },
             )
         try:
@@ -460,8 +461,8 @@ async def chat_completions(request: Request):
             content=resp_json,
             status_code=r.status_code,
             headers={
-                "X-PromptWall-Blocked": "false",
-                "X-PromptWall-Score": str(result.score),
+                "X-PromptGuard-Blocked": "false",
+                "X-PromptGuard-Score": str(result.score),
             },
         )
     except Exception as e:

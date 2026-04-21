@@ -47,10 +47,11 @@ class DetectionResult:
 
 class DetectionPipeline:
     """
-    Three-stage pipeline: (1) Regex with hard block threshold,
-    (2) Custom DistilBERT ML classifier with Bayesian fusion,
-    (3) LLM judge for borderline scores. Session score accumulates;
-    fusion never dilutes strong regex signal.
+    Four-stage pipeline: (1) Regex with hard block threshold,
+    (2) Transformer ML classifier (DeBERTa-v3 by default) with Bayesian fusion,
+    (3) Sentence-embedding semantic engine that rescues benign imperatives and
+    boosts attack-centroid hits, (4) LLM judge for borderline scores. Session
+    score accumulates; fusion never dilutes a strong regex signal.
     """
 
     def __init__(

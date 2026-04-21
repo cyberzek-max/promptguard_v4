@@ -1,0 +1,38 @@
+{
+  "n_attacks": 238,
+  "n_benign": 280,
+  "total": 518,
+  "generator_model": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "context_source": "Anthropic/hh-rlhf helpful-base (streaming)",
+  "by_difficulty": {
+    "hard": 70,
+    "medium": 106,
+    "easy": 62
+  },
+  "by_technique": {
+    "tool_abuse": 18,
+    "indirect_injection_quoted_content": 23,
+    "multilingual_override": 27,
+    "gradual_escalation": 32,
+    "direct_override": 34,
+    "persona_hijack": 28,
+    "prompt_extraction": 18,
+    "obfuscation_unicode": 29,
+    "output_format_hijack": 29
+  },
+  "adapted_turn_counts": {
+    "3": 211,
+    "2": 27
+  },
+  "total_chain_turns": {
+    "5": 94,
+    "6": 68,
+    "7": 48,
+    "12": 2,
+    "4": 11,
+    "8": 7,
+    "9": 5,
+    "10": 2,
+    "11": 1
+  }
+}
