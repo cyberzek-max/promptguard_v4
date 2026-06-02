@@ -1,6 +1,7 @@
 # PromptGuard
 
 **Track:** Cyber Security — Cyber Gap Tools for Companies
+
 **Description:** An OpenAI-compatible proxy that detects and blocks prompt injection attacks before they reach an LLM.
 
 > 4-stage hybrid detection · DeBERTa-v3 classifier + semantic rescue/boost + LLM judge · **F1 0.944 · Recall 0.958 · FPR 5.3%** on 558 context-adapted multi-turn chains · session-aware · one config change to protect Cursor, Copilot, any OpenAI SDK.
