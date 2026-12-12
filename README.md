@@ -260,9 +260,3 @@ response = client.chat.completions.create(
 - Upstream API key is used only server-side and never returned to the client.
 - CORS is permissive for demo; restrict `allow_origins` in production if needed.
 - Redis keys use `SETEX` and event lists are capped (e.g. 1000) to bound state.
-
----
-
-## License & Team
-
-[Add your license and team or contact here.]
